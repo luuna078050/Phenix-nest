@@ -180,33 +180,29 @@ const directionPhotos={
  insects:"https://commons.wikimedia.org/wiki/Special:FilePath/Insects_collage.jpg"
 };
 const animalPhotos={
- dogs:directionPhotos.mammals,
- cats:"https://commons.wikimedia.org/wiki/Special:FilePath/Cat%20image.jpg",
- rabbits:"https://commons.wikimedia.org/wiki/Special:FilePath/Pet%20rabbit%20%F0%9F%90%B0.jpg",
- cockatiels:"https://commons.wikimedia.org/wiki/Special:FilePath/Cockatiel.jpg",
- parrots:"https://commons.wikimedia.org/wiki/Special:FilePath/Cockatiel%20Bird.jpg",
- fishes:directionPhotos.fishes,
- reptiles:directionPhotos.reptiles,
- insects:directionPhotos.insects
+ dogs:"https://commons.wikimedia.org/wiki/Special:FilePath/Domestic%20dog%20%28NIH%20BioArt%20594%29.png",
+ cats:"https://commons.wikimedia.org/wiki/Special:FilePath/Domestic%20Cat%20%28NIH%20BioArt%20601%29.png",
+ rabbits:"https://commons.wikimedia.org/wiki/Special:FilePath/Pet%20animal.jpg",
+ "guinea-pigs":"https://commons.wikimedia.org/wiki/Special:FilePath/Guinea%20Pig%20%28NIH%20BioArt%20578%29.png",
+ "rats-mice":"https://commons.wikimedia.org/wiki/Special:FilePath/Pet%20rat.jpg",
+ "chinchillas-degus":"https://commons.wikimedia.org/wiki/Special:FilePath/Chinchilla%20Rabbit.jpg",
+ horses:"https://commons.wikimedia.org/wiki/Special:FilePath/Horse%20%28NIH%20BioArt%20600%29.png",
+ donkeys:"https://commons.wikimedia.org/wiki/Special:FilePath/Zakariya%20ibn%20Muhammad%20Qazwini%20-%20A%20Donkey%20and%20a%20Wild%20Ass%20-%20Walters%20W65984B%20-%20Full%20Page%20%28cropped%29.jpg",
+ "sheep-goats":"https://commons.wikimedia.org/wiki/Special:FilePath/Goat%20%28NIH%20BioArt%20636%20-%20663081%29.png",
+ budgies:"https://commons.wikimedia.org/wiki/Special:FilePath/Pet%20Budgerigars.jpg",
+ cockatiels:"https://commons.wikimedia.org/wiki/Special:FilePath/Cockatiel%20kept%20as%20pet.jpg",
+ "african-greys":"https://commons.wikimedia.org/wiki/Special:FilePath/African-Grey-Parrot.jpg",
+ reptiles:"https://commons.wikimedia.org/wiki/Special:FilePath/Reptiles_2021_collage.jpg",
+ "bearded-dragons":"https://commons.wikimedia.org/wiki/Special:FilePath/Bearded%20dragon%20lizard%20photo.jpg",
+ geckos:"https://commons.wikimedia.org/wiki/Special:FilePath/Western%20chameleon%20gecko.jpg",
+ freshwater:"https://commons.wikimedia.org/wiki/Special:FilePath/Freshwater%20Aquarium%20Fish%201.jpg",
+ coldwater:"https://commons.wikimedia.org/wiki/Special:FilePath/Goldfish%20%28Carassius%20auratus%29%20Aquarium%20Display.jpg",
+ mantises:"https://commons.wikimedia.org/wiki/Special:FilePath/Praying%20Mantis.png",
+ "stick-insects":"https://commons.wikimedia.org/wiki/Special:FilePath/Stick%20insect%20s.jpg",
+ tarantulas:"https://commons.wikimedia.org/wiki/Special:FilePath/Tarantula.jpg",
+ scorpions:"https://commons.wikimedia.org/wiki/Special:FilePath/Scorpion.jpg"
 };
-function animalPhoto(key){
- const exact={
- dogs:animalPhotos.dogs,cats:animalPhotos.cats,rabbits:animalPhotos.rabbits,
- cockatiels:animalPhotos.cockatiels,budgies:animalPhotos.parrots,lovebirds:animalPhotos.parrots,
- 'african-greys':animalPhotos.parrots,amazons:animalPhotos.parrots,macaws:animalPhotos.parrots,
- cockatoos:animalPhotos.parrots,conures:animalPhotos.parrots,'other-parrots':animalPhotos.parrots,
- 'freshwater':animalPhotos.fishes,coldwater:animalPhotos.fishes,marine:animalPhotos.fishes,pond:animalPhotos.fishes,
- turtles:animalPhotos.reptiles,geckos:animalPhotos.reptiles,'bearded-dragons':animalPhotos.reptiles,
- 'iguanas-skinks':animalPhotos.reptiles,chameleons:animalPhotos.reptiles,snakes:animalPhotos.reptiles,
- monitors:animalPhotos.reptiles,tarantulas:animalPhotos.insects
- };
- if(exact[key])return exact[key];
- if(['canaries-finches','pigeons-doves','poultry','other-birds'].includes(key))return animalPhotos.parrots;
- if(['guinea-pigs','hamsters','rats-mice','chinchillas-degus','ferrets','horses','donkeys','cattle','sheep-goats','pigs','other-mammals'].includes(key))return directionPhotos.mammals;
- if(['shrimp-snails','aquarium-plants'].includes(key))return animalPhotos.fishes;
- if(['scorpions','mantises','stick-insects','beetles','ants','cockroaches','other-invertebrates'].includes(key))return animalPhotos.insects;
- return animalPhotos.parrots;
-}
+function animalPhoto(key){return animalPhotos[key]||directionPhotos[Object.keys(taxonomy).find(c=>taxonomy[c].groups.some(g=>g[0]===key))]||"";}
 function shop(){let groups=filter==='all'?Object.entries(taxonomy):[[filter,taxonomy[filter]]];return `<section class="section"><div class="eyebrow">Phoenix Nest Store</div><h2>Магазин по видам животных</h2><p class="muted">Сначала выберите направление, затем конкретную группу животных. У каждого вида — собственные корма, товары и услуги.</p><div class="tabs"><button class="${filter==='all'?'active':''}" onclick="setFilter('all')">Все направления</button>${cats.map(c=>`<button class="${filter===c[0]?'active':''}" onclick="setFilter('${c[0]}')">${txCategory(c[0])}</button>`).join('')}</div>${groups.map(([key,group])=>`<section class="section"><h2>${txCategory(key)}</h2><div class="grid">${group.groups.map(g=>`<article class="card animal-card"><img class="animal-photo" loading="lazy" src="${animalPhoto(g[0])}" alt="${txGroup(g[0])}" onerror="this.style.display='none'"><h3>${g[1]}</h3><p class="muted">${txDescription(g[0])}</p><button class="secondary" onclick="setSubFilter('${key}','${g[0]}')">Открыть товары</button></article>`).join('')}</div></section>`).join('')}<section class="section"><h2>${subFilter==='all'?'Демонстрационные товары': 'Товары: '+(Object.values(taxonomy).flatMap(x=>x.groups).find(g=>g[0]===subFilter)||[])[1]}</h2><div class="grid">${products.filter(p=>(filter==='all'||p.c===filter)&&(subFilter==='all'||p.sub===subFilter)).map(p=>`<article class="card"><img class="animal-photo product-photo" loading="lazy" src="${animalPhoto(p.sub)}" alt="${p.name}" onerror="this.style.display='none'"><span class="tag">${txGroup(p.sub)}</span><h3>${p.name}</h3><p class="muted">${p.desc}</p><div class="price">${money(p.price)} <span class="small">/ ${p.unit}</span></div><button onclick="add(${p.id})">Добавить в корзину</button></article>`).join('')||'<p class="muted">Для этой группы каталог пока формируется. Здесь будут только подходящие именно этому животному товары.</p>'}</div><div class="actions"><button class="dark" onclick="go('cart')">Перейти в корзину</button></div></section><p class="small photo-credit">Фотографии: <a href="https://commons.wikimedia.org/wiki/File:Parrot_flying.jpg" target="_blank" rel="noopener">птицы — Rraman Singh (CC BY-SA 4.0)</a>; <a href="https://commons.wikimedia.org/wiki/File:Mammal_collage.png" target="_blank" rel="noopener">млекопитающие — ZKevinTheCat (CC BY 4.0)</a>; <a href="https://commons.wikimedia.org/wiki/File:Reptiles_2021_collage.jpg" target="_blank" rel="noopener">рептилии — Wikimedia Commons</a>; <a href="https://commons.wikimedia.org/wiki/File:Fish-coll002.jpg" target="_blank" rel="noopener">рыбы — MathKnight (CC BY-SA 4.0)</a>; <a href="https://commons.wikimedia.org/wiki/File:Insects_collage.jpg" target="_blank" rel="noopener">насекомые — Wikimedia Commons</a>.</p></section>`}
 function servicesPage(){return `<section class="section"><div class="eyebrow">Phoenix Nest Care</div><h2>Услуги</h2><p class="muted">Выберите услугу и отправьте тестовую заявку. Реальное бронирование и оплата пока не подключены.</p><div class="grid">${services.map((s,i)=>`<article class="card"><div class="emoji">${['🩺','🧰','💚','🚐'][i]}</div><h3>${s[0]}</h3><p class="muted">${s[1]}</p><div class="price">${s[2]? 'от '+money(s[2]):'Расчёт по маршруту'}</div><button onclick="go('${i===3?'transport':'request'}');if(${i!==3})document.getElementById('serviceName').value='${s[0]}'">Оставить заявку</button></article>`).join('')}</div></section>`}
 function requestPage(){return `<section class="section"><h2>Заявка на услугу</h2><div class="panel"><form onsubmit="submitRequest(event)"><div class="formgrid"><div class="field wide"><label>Услуга</label><input id="serviceName" required value="Консультация по содержанию"></div><div class="field"><label>Ваше имя</label><input id="reqName" required></div><div class="field"><label>Телефон или e-mail</label><input id="reqContact" required></div><div class="field wide"><label>Расскажите, что требуется</label><textarea id="reqText"></textarea></div></div><p class="notice">Демонстрационная форма: заявка будет показана на экране, но никуда не отправляется.</p><button type="submit">Отправить тестовую заявку</button></form></div></section>`}
