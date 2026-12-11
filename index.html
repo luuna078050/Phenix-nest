@@ -183,6 +183,6 @@ function removeItem(id){delete cart[id];render('cart')}
 function submitRequest(e){e.preventDefault();alert('Тестовая заявка сформирована. Реальная отправка пока не подключена.');}
 function submitOrder(e){e.preventDefault();let order='ТЕСТОВЫЙ ЗАКАЗ\n'+products.filter(p=>cart[p.id]).map(p=>p.name+' × '+cart[p.id]).join('\n')+'\nПокупатель: '+document.getElementById('buyer').value+'\nТелефон: '+document.getElementById('phone').value;alert(order+'\n\nЗаказ создан только в демонстрации. Оплата не списана.');cart={};save();go('home')}
 function calcTransport(e){e.preventDefault();let km=Number(prompt('Введите примерное расстояние в километрах. Автоматический маршрут пока не подключён:'));if(!km||km<=0)return;let type=document.getElementById('kind').value,count=Number(document.getElementById('count').value);let rate=type==='local'?2.2:type==='shared'?1.35:1.8;let min=type==='local'?35:25;let estimate=Math.max(min,km*rate)+Math.max(0,count-1)*8;document.getElementById('transportResult').innerHTML='<div class="quote"><div class="small">Предварительная оценка · '+km+' км · '+count+' животн.</div><strong>≈ '+money(estimate)+'</strong><p class="muted">Условный демонстрационный тариф, не тариф перевозчика и не оферта. Точная стоимость после подтверждения маршрута и условий перевозки.</p><button onclick="alert(\'Тестовая заявка на перевозку подготовлена. Реальная отправка пока не подключена.\')">Оставить тестовую заявку</button></div>'}
-localStorage.setItem('pn_lang','uk');
+localStorage.setItem('pn_lang','pl');
 render();
 </script></body></html>
